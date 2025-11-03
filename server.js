@@ -14,7 +14,49 @@ const GOOGLE_API_KEY = process.env.GOOGLE_API_KEY;
 const SEARCH_ENGINE_ID = process.env.SEARCH_ENGINE_ID;
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
-// Route to get search results from Google Custom Search
+/**
+ * @swagger
+ * /search:
+ *   get:
+ *     summary: Get search results from Google Custom Search
+ *     description: Retrieve search results from the Google Custom Search API based on a query.
+ *     parameters:
+ *       - in: query
+ *         name: q
+ *         schema:
+ *           type: string
+ *         required: true
+ *         description: The search query.
+ *     responses:
+ *       '200':
+ *         description: A successful response with search results.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *       '400':
+ *         description: Bad request if the query is missing.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *       '500':
+ *         description: Internal server error.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                 details:
+ *                   type: string
+ */
 app.get("/search", async (req, res) => {
     try {
         const query = req.query.q;
@@ -40,6 +82,52 @@ app.get("/search", async (req, res) => {
 });
 
 
+/**
+ * @swagger
+ * /get/code:
+ *   post:
+ *     summary: Get AI-generated response from Gemini
+ *     description: Retrieve an AI-generated response from the Gemini API based on a query.
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               query:
+ *                 type: string
+ *     responses:
+ *       '200':
+ *         description: A successful response with the AI-generated reply.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 reply:
+ *                   type: string
+ *       '400':
+ *         description: Bad request if the query is missing.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *       '500':
+ *         description: Internal server error.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                 details:
+ *                   type: string
+ */
 app.post("/get/code", async (req, res) => {
     try {
         const query = req.body.query;
